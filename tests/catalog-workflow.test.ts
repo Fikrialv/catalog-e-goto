@@ -20,7 +20,7 @@ describe("published snapshot workflow", () => {
 
     expect(published.prices[0].amount).toBe(original.prices[0].amount);
     expect(
-      getMonthlyDestinationsFromDestinations([published], { monthKey: "2026-12" }).some(
+      getMonthlyDestinationsFromDestinations([published], { monthKey: "2026-12" }, "2026-11-01").some(
         (item) => item.id === original.id,
       ),
     ).toBe(false);
