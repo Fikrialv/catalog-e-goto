@@ -28,7 +28,7 @@ describe("published snapshot workflow", () => {
     const nextPublished = { ...draft, publicationStatus: "published" as const };
     expect(nextPublished.prices[0].amount).toBe(850000);
     expect(
-      getMonthlyDestinationsFromDestinations([nextPublished], { monthKey: "2026-12" }).some(
+      getMonthlyDestinationsFromDestinations([nextPublished], { monthKey: "2026-12" }, "2026-11-01").some(
         (item) => item.id === original.id,
       ),
     ).toBe(true);
