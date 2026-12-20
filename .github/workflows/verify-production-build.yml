@@ -9,9 +9,16 @@ on:
       - "components/**"
       - "lib/**"
       - "services/**"
+      - "tests/**"
+      - "supabase/**"
       - "package.json"
       - "package-lock.json"
+      - "vitest.config.ts"
+      - "eslint.config.mjs"
+      - "tsconfig.json"
       - "next.config.ts"
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -26,5 +33,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm test
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
