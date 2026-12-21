@@ -46,6 +46,7 @@ describe("Catalog Save draft regression", () => {
 
   it("rejects invalid negative or incomplete published price data", () => {
     const trip = structuredClone(destinations[0]);
+    trip.highlights = []; // Isolate price validation from existing legacy highlight constraints.
     trip.prices[0].amount = -1;
     expect(() => normalizeDestination(trip, "draft")).toThrow();
     trip.prices[0].amount = 0;
