@@ -110,8 +110,7 @@ export function normalizeDestination(
   payload: TripDestination,
   status: TripDestination["publicationStatus"],
 ): TripDestination {
-  const normalized = clone(parseDestinationPayload(payload));
-  normalized.publicationStatus = status;
+  const normalized = clone(parseDestinationPayload({ ...payload, publicationStatus: status }));
   normalized.updatedAt = normalized.updatedAt || nowIso();
   normalized.prices = normalized.prices.map((item, index) => ({
     ...item,
